@@ -449,7 +449,7 @@ function GFStatusTab({ data }) {
 
 /* ═══════════════════ AGENCIES ═══════════════════ */
 
-function AgenciesTab({ agencies, population = NE_POP_FALLBACK }) {
+function AgenciesTab({ agencies, agencyCash, budgetPeriod, population = NE_POP_FALLBACK }) {
   if (!agencies || agencies.length === 0) return <div style={panel}>No agency data loaded.</div>;
   const sorted = [...agencies].sort((a, b) => (b.all_funds || 0) - (a.all_funds || 0));
   const totalGF = sorted.reduce((s, a) => s + (a.appropriation || 0), 0);
@@ -468,28 +468,35 @@ function AgenciesTab({ agencies, population = NE_POP_FALLBACK }) {
         <span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: 2, background: C.goldLight, verticalAlign: 'middle', marginLeft: 6, marginRight: 3 }} /> Other funds (cash, construction, federal, and revolving). Cash funds are generally earmarked fees and charges; federal funds are reported separately.
       </div>
     </div>
+    <div style={{ ...panel, fontSize: 12, color: C.s700, lineHeight: 1.6 }}>
+      Appropriations are annual spending authority ({budgetPeriod || 'fiscal year'}). OIP cash is the reported monthly average daily invested balance ({agencyCash?.period || 'not available'}), grouped by the official Agency column. Cash may be restricted or committed. Unmatched agency codes are not assumed to have zero cash.
+      {agencyCash && !agencyCash.complete && <> Only directly verified cash figures are displayed until the full agency-coded OIP refresh completes.</>}
+    </div>
 
     <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-      <ExportBtn onClick={() => downloadCsv('ne_agency_appropriations.csv', ['Agency Number', 'Name', 'General', 'Cash', 'Construction', 'Federal', 'Revolving', 'Total'], sorted.map((a) => [a.agency_number || '', a.name, a.general_fund, a.cash_fund, a.construction_fund, a.federal_fund, a.revolving_fund, a.all_funds]))} />
+      <ExportBtn onClick={() => downloadCsv('ne_agency_appropriations.csv', ['Agency Number', 'Name', 'General Fund Appropriation', 'Cash Fund Appropriation', 'Construction Appropriation', 'Federal Appropriation', 'Revolving Appropriation', 'Total Annual Appropriations', 'Appropriation Fiscal Year', 'OIP Average Daily Cash Balance', 'OIP Report Month'], sorted.map((a) => [a.agency_number || '', a.name, a.general_fund, a.cash_fund, a.construction_fund, a.federal_fund, a.revolving_fund, a.all_funds, budgetPeriod || '', agencyCash?.byAgency?.[a.agency_number]?.balance ?? '', agencyCash?.period || '']))} />
     </div>
 
     {sorted.map((a) => {
       const gf = a.appropriation || 0, cf = a.cash_fund || 0, total = a.all_funds || gf + cf;
       const share = total > 0 ? gf / total : 0;
       const perCap = Math.round(gf / population);
+      const oipBalance = agencyCash?.byAgency?.[a.agency_number]?.balance;
       return <div key={a.id} style={panel}>
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 14, alignItems: 'flex-start', flexWrap: 'wrap' }}>
           <div><div style={{ fontSize: 11, color: C.s500, textTransform: 'uppercase', letterSpacing: 1.2 }}>{a.agency_number ? `Agency ${a.agency_number}` : 'Agency number unavailable'}</div><div style={{ fontSize: 15, fontWeight: 800, color: C.navy, marginTop: 4 }}>{a.name}</div></div>
           <div style={{ textAlign: 'right' }}>
-            <div style={{ fontSize: 22, fontWeight: 900 }}>{fmtC(total)}</div>
-            <div style={{ fontSize: 11, color: C.s500 }}>all funds</div>
+            <div style={{ fontSize: 17, fontWeight: 800 }}>Appropriations: {fmt(total)}</div>
+            <div style={{ fontSize: 11, color: C.s500 }}>{budgetPeriod || "Annual budget"} · all funds</div>
+            <div style={{ fontSize: 17, fontWeight: 800, marginTop: 6 }}>OIP cash: {oipBalance == null ? "Not reported" : new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(oipBalance)}</div>
+            <div style={{ fontSize: 11, color: C.s500 }}>{agencyCash?.period || "Report unavailable"} · average daily balance</div>
             {perCap > 0 && <div style={{ fontSize: 11, color: C.gold, fontWeight: 700, marginTop: 2 }}>${perCap}/resident (GF)</div>}
           </div>
         </div>
         <div style={{ marginTop: 12, height: 10, background: C.s100, borderRadius: 999, overflow: 'hidden', display: 'flex' }}><div style={{ width: `${share * 100}%`, background: C.navy }} /><div style={{ flex: 1, background: C.goldLight }} /></div>
         <div style={{ marginTop: 8, display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 12, color: C.s500, flexWrap: 'wrap' }}>
-          <div><span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: 2, background: C.navy, marginRight: 4 }} />GF: {fmt(gf)} ({fmtP(share)})</div>
-          <div><span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: 2, background: C.goldLight, marginRight: 4 }} />Other funds: {fmt(total - gf)}</div>
+          <div><span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: 2, background: C.navy, marginRight: 4 }} />GF appropriation: {fmt(gf)} ({fmtP(share)})</div>
+          <div><span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: 2, background: C.goldLight, marginRight: 4 }} />Other fund appropriations: {fmt(total - gf)}</div>
         </div>
       </div>;
     })}
@@ -890,7 +897,7 @@ export default function NebraskaBudgetDashboard() {
           {tab === 'overview' && <OverviewTab data={data} onNav={navigate} />}
           {tab === 'revenue' && <RevenueTab revenue={data.revenue} />}
           {tab === 'gfstatus' && <GFStatusTab data={data} />}
-          {tab === 'agencies' && <AgenciesTab agencies={data.agencies} population={data.population?.value || NE_POP_FALLBACK} />}
+          {tab === 'agencies' && <AgenciesTab agencies={data.agencies} agencyCash={data.agencyCash} budgetPeriod={data.sources?.agencies?.period} population={data.population?.value || NE_POP_FALLBACK} />}
           {tab === 'review' && <FundReviewTab funds={data.funds} onNav={navigate} />}
           {tab === 'funds' && <FundsTab funds={data.funds} selectedId={selectedFundId} onSelect={selectFund} showDormantInit={showDormantInit} />}
           {tab === 'reference' && <ReferenceTab data={data} />}

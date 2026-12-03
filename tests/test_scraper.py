@@ -31,9 +31,9 @@ class ParserTests(unittest.TestCase):
         sheet = workbook.active
         sheet.append(['Interest Rate', '3.14175%'])
         sheet.append([])
-        sheet.append(['Fund', 'Fund Title', 'Average Daily Balance', 'Allocated Interest', 'Interest Business Unit'])
+        sheet.append(['Agency', 'Fund', 'Fund Title', 'Average Daily Balance', 'Allocated Interest', 'Interest Business Unit'])
         for index in range(10):
-            sheet.append([10000 + index, f'Fund {index}', 1_000_000 + index, -2_500 - index, 99_000_000 + index])
+            sheet.append([27 if index < 5 else 68, 10000 + index, f'Fund {index}', 1_000_000 + index, -2_500 - index, 99_000_000 + index])
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / 'oip.xlsx'
             workbook.save(path)
@@ -41,6 +41,22 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(result['funds'][0]['interest'], -2509)
         self.assertLess(abs(result['macro']['totalInterest']), 100_000)
         self.assertEqual(result['macro']['effectiveYield'], '3.14175%')
+        rollup = scraper.summarize_oip_agencies(result['funds'], 'October 2026')
+        self.assertEqual(rollup['byAgency']['27']['balance'], 5_000_010)
+        self.assertEqual(rollup['byAgency']['68']['balance'], 5_000_035)
+        self.assertEqual(sum(v['balance'] for v in rollup['byAgency'].values()), result['macro']['totalBalance'])
+
+    def test_oip_rollup_groups_by_agency_not_fund_id_or_description(self):
+        rows = [
+            {'id': '21710', 'agency_number': '027', 'balance': 100.23, 'interest': -0.50},
+            {'id': '21710', 'agency_number': '068', 'balance': 500.00, 'interest': -1.00},
+            {'id': '77570', 'agency_number': '027', 'balance': 20.11, 'interest': -0.10},
+        ]
+        result = scraper.summarize_oip_agencies(rows, 'October 2026')
+        self.assertEqual(result['byAgency']['27']['balance'], 120.34)
+        self.assertEqual(result['byAgency']['68']['balance'], 500.00)
+        with self.assertRaises(scraper.SourceError):
+            scraper.summarize_oip_agencies([{'id': '21710', 'balance': 100, 'interest': 0}], 'October 2026')
 
     def test_fund_history_replaces_same_month_and_appends_new_month(self):
         previous = [{

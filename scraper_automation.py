@@ -281,6 +281,33 @@ def _normalized_header(value) -> str:
     return re.sub(r"[^a-z0-9]+", " ", str(value or "").lower()).strip()
 
 
+def _oip_agency_number(value) -> str:
+    match = re.fullmatch(r"\s*(\d{1,3})(?:\.0)?\s*", str(value if value is not None else ""))
+    if not match:
+        raise SourceError(f"OIP row has invalid official Agency code: {value!r}")
+    return str(int(match.group(1))).zfill(2)
+
+
+def summarize_oip_agencies(funds: list[dict], period: str) -> dict:
+    """Sum OIP source rows by official Agency column, not fund-name ownership."""
+    by_agency = {}
+    for fund in funds:
+        number = _oip_agency_number(fund.get("agency_number"))
+        entry = by_agency.setdefault(number, {"balance_cents": 0, "interest_cents": 0, "rows": 0})
+        entry["balance_cents"] += round(fund["balance"] * 100)
+        entry["interest_cents"] += round(fund["interest"] * 100)
+        entry["rows"] += 1
+    if not by_agency:
+        raise SourceError("No agency-coded OIP rows")
+    return {
+        "period": period,
+        "complete": True,
+        "byAgency": {number: {"balance": entry["balance_cents"] / 100,
+                              "interest": entry["interest_cents"] / 100,
+                              "rows": entry["rows"]} for number, entry in by_agency.items()},
+    }
+
+
 def parse_oip_xlsx(path: Path) -> dict:
     workbook = load_workbook(path, data_only=True, read_only=True)
     sheet = workbook.active
@@ -311,6 +338,9 @@ def parse_oip_xlsx(path: Path) -> dict:
                 return index
         raise SourceError(f"OIP workbook is missing column: {' '.join(needles)}")
 
+    agency_col = next((i for i, h in headers.items() if h in ("agency", "agency number", "agency code")), None)
+    if agency_col is None:
+        raise SourceError("OIP workbook is missing the official Agency column")
     fund_col = find_column("fund")
     title_col = next(
         (i for i, h in headers.items() if "fund" in h and any(x in h for x in ("name", "title", "description"))),
@@ -331,11 +361,13 @@ def parse_oip_xlsx(path: Path) -> dict:
             if not match:
                 continue
             fund_id = match.group(1).zfill(5)
+        agency_number = _oip_agency_number(row[agency_col] if agency_col < len(row) else None)
         title = str(row[title_col] or "").strip() if title_col is not None and title_col < len(row) else ""
         balance = _number(row[balance_col] if balance_col < len(row) else 0)
         interest = _number(row[interest_col] if interest_col < len(row) else 0)
         funds.append({
             "id": fund_id,
+            "agency_number": agency_number,
             "title": title or f"Fund {fund_id}",
             "balance": round(balance, 2),
             "interest": round(interest, 2),
@@ -374,18 +406,26 @@ def parse_oip_pdf(path: Path) -> dict:
     interest_rate = float(rate_match.group(1)) if rate_match else None
     funds = []
     for line in text.splitlines():
-        match = re.match(
-            r"^\s*(\d{5})\s+(.+?)\s+(\(?-?\$?[\d,]+(?:\.\d+)?\)?)\s+"
-            r"(\(?-?\$?[\d,]+(?:\.\d+)?\)?)(?:\s+\d+)?\s*$",
-            line,
-        )
+        # The PDF lists Agency, Fund, Object, Description, two monetary
+        # columns, then business unit/account. Blank balance means no cash
+        # during the month, per the report footnote.
+        match = re.match(r"^\s*(\d{1,3})\s+(\d{5})\s+(\d{6})\s+GENERAL\s+CASH\s*(.*?)\s*$", line, re.I)
         if not match:
+            if re.match(r"^\s*\d{1,3}\s+\d{5}\s+\d{6}\s+", line):
+                raise SourceError(f"Unrecognized OIP PDF row: {line.strip()}")
             continue
+        tail = match.group(4)
+        amounts = re.findall(r"(?<!\w)\(?-?\$?[\d,]+\.\d{2}\)?(?!\w)", tail)
+        if len(amounts) > 2:
+            raise SourceError(f"Ambiguous OIP PDF amounts: {line.strip()}")
+        if not amounts and tail and not re.fullmatch(r"(?:Exception:\s*F0902 record not found|[A-Za-z0-9]+\s+\d{6})", tail, re.I):
+            raise SourceError(f"Unrecognized OIP PDF balance columns: {line.strip()}")
         funds.append({
-            "id": match.group(1),
-            "title": re.sub(r"\s+", " ", match.group(2)).strip(),
-            "balance": round(_number(match.group(3)), 2),
-            "interest": round(_number(match.group(4)), 2),
+            "id": match.group(2),
+            "agency_number": _oip_agency_number(match.group(1)),
+            "title": f"Fund {match.group(2)}",
+            "balance": round(_number(amounts[0]), 2) if amounts else 0,
+            "interest": round(_number(amounts[1]), 2) if len(amounts) == 2 else 0,
             "hasOipEntry": True,
         })
     if len(funds) < 10:
@@ -1095,10 +1135,14 @@ def build_dashboard(output: Path, target: date | None = None) -> dict:
     try:
         oip_path, oip_date, oip_url = fetch_oip(work_dir, target)
         oip = parse_oip(oip_path)
+        agency_cash = summarize_oip_agencies(oip["funds"], oip_date.strftime("%B %Y"))
+        if abs(sum(a["balance"] for a in agency_cash["byAgency"].values()) - oip["macro"]["totalBalance"]) > 0.01:
+            raise SourceError("Agency OIP balances do not reconcile to the OIP total")
         oip["funds"] = merge_fund_history(oip["funds"], previous.get("funds", []), oip_date)
         sources["cashPool"] = _source("DAS Operating Investment Pool", oip_url, oip_date.strftime("%B %Y"))
     except Exception as exc:
         oip = keep_or_raise(previous, ("macro", "funds"), f"OIP refresh failed: {exc}", warnings)
+        agency_cash = previous.get("agencyCash", {"period": None, "complete": False, "byAgency": {}})
         sources["cashPool"] = {**previous.get("sources", {}).get("cashPool", {}), "status": "stale"}
 
     budget_path = None
@@ -1213,6 +1257,7 @@ def build_dashboard(output: Path, target: date | None = None) -> dict:
         "gfStatusTable": gf["table"],
         "gfStatusYears": gf["years"],
         "agencies": agencies,
+        "agencyCash": agency_cash,
         "fundDescriptions": descriptions,
     }
 
