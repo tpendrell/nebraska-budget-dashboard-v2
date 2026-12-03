@@ -1,0 +1,18 @@
+# timpendrell.com: all crawlers welcome, AI crawlers included.
+
+User-agent: *
+Allow: /
+
+# AI crawlers, named explicitly (already covered by the rule above)
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://timpendrell.com/sitemap.xml
