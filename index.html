@@ -3,10 +3,98 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nebraska Public Budget Dashboard</title>
+    <title>Nebraska Public Budget Dashboard | Tim Pendrell</title>
+    <meta name="description" content="Interactive dashboard of Nebraska's state budget, built from official sources: General Fund receipts against forecast, cash fund balances and agency appropriations. Built by Tim Pendrell." />
+    <meta name="author" content="Tim Pendrell" />
+    <link rel="canonical" href="https://timpendrell.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://timpendrell.com/" />
+    <meta property="og:title" content="Nebraska Public Budget Dashboard | Tim Pendrell" />
+    <meta property="og:description" content="Nebraska's state budget from official sources: General Fund receipts, cash fund balances and agency appropriations. Built by Tim Pendrell." />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://timpendrell.com/#tim",
+            "name": "Tim Pendrell",
+            "url": "https://timpendrell.com/",
+            "jobTitle": "Program Administrator",
+            "worksFor": {
+              "@type": "Organization",
+              "name": "Montana Photonics & Quantum Alliance",
+              "alternateName": "MPQA",
+              "url": "https://mpqa.org/"
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Bozeman",
+              "addressRegion": "MT",
+              "addressCountry": "US"
+            },
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "New York University Robert F. Wagner Graduate School of Public Service"
+            },
+            "knowsAbout": [
+              "Economic development",
+              "Federal grant compliance (2 CFR Part 200)",
+              "Capital stack financing",
+              "Workforce development",
+              "Semiconductor and photonics industry policy",
+              "State legislative policy",
+              "Nebraska state budget"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://timpendrell.com/#website",
+            "url": "https://timpendrell.com/",
+            "name": "Nebraska Public Budget Dashboard",
+            "description": "Interactive dashboard of Nebraska's state budget, built from official publications of the Nebraska Legislature, Department of Revenue and DAS State Accounting.",
+            "author": { "@id": "https://timpendrell.com/#tim" },
+            "inLanguage": "en-US"
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Plain-HTML summary for search engines and AI crawlers, which don't run JavaScript. React replaces it when the dashboard loads. -->
+      <main id="about-static">
+        <h1>Nebraska Public Budget Dashboard</h1>
+        <p>An interactive dashboard of Nebraska's state budget, built and maintained by Tim Pendrell. Every figure comes from official publications, and each section shows its source and reporting period.</p>
+
+        <section>
+          <h2>What the dashboard shows</h2>
+          <ul>
+            <li><strong>Revenue:</strong> monthly General Fund net receipts from the Nebraska Department of Revenue, tracked against the official July-through-June forecast.</li>
+            <li><strong>Fund Review:</strong> the largest balances outside the General Fund, drawn from DAS State Accounting's Operating Investment Pool reports, with each fund's agency, statutory authority and stated purpose.</li>
+            <li><strong>Budget status:</strong> the Legislature's General Fund Financial Status and biennial budget report, plus current-year agency appropriations by fund type and per-capita figures based on U.S. Census Bureau population estimates.</li>
+          </ul>
+          <p>Official sources are checked weekly, and a source that fails to update keeps its last good data with a visible warning instead of showing zeros.</p>
+        </section>
+
+        <section>
+          <h2>About Tim Pendrell</h2>
+          <p>Tim Pendrell is Program Administrator for the Montana Photonics &amp; Quantum Alliance (MPQA) in Bozeman, Montana, where he partnered with the Montana Department of Labor &amp; Industry to secure U.S. Department of Labor funding for the Montana Skills Fund. His work centers on economic development, federal grant compliance (2 CFR Part 200), capital stack financing, and building partnerships across government, nonprofits and industry.</p>
+          <p>Before MPQA, he spent six years in the Nebraska Legislature as a policy aide and committee clerk. There he designed the legislation enacted through LB92, which guarantees a dollar-for-dollar Nebraska match for federal CHIPS Act dollars invested in companies locating in the state. He separately secured a $20 million state appropriation for semiconductor technician education at Metropolitan Community College and microcredentials at the University of Nebraska at Omaha, drafted the Shovel-Ready Capital Recovery and Investment Act (LB566), and coordinated and wrote Nebraska's federal Tech Hubs application.</p>
+          <p>Earlier, he administered the Nebraska Department of Correctional Services' U.S. Department of Education grants, including Perkins and WIOA Title II adult education, along with its reentry workforce program. He also owned and operated two restaurants, Sandy's and Dinty Moore's Lunch Room; served as Executive Director of Nebraska City Tourism &amp; Commerce; and was Development Director at Coney Island USA in Brooklyn, where he raised more than $1 million to acquire a neighboring property.</p>
+          <p>He holds a Master of Urban Planning from NYU Wagner, with a concentration in economic development and housing policy.</p>
+        </section>
+
+        <section>
+          <h2>Links</h2>
+          <ul>
+            <li><a href="https://mpqa.org/">Montana Photonics &amp; Quantum Alliance</a></li>
+            <li><a href="/llms.txt">Plain-text summary of this site for AI assistants</a></li>
+          </ul>
+        </section>
+      </main>
+    </div>
 
     <script type="module" src="/src/main.jsx"></script>
   </body>
