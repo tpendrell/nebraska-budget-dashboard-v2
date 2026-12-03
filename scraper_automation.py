@@ -835,6 +835,121 @@ def parse_revenue_text(text: str, period: str) -> dict:
 
 # Current fiscal-year agency appropriations
 
+# Verified against Nebraska's official agency directory and the 2026 final
+# legislative budget report (Board of Agriculture / State Fair Board = 52).
+# https://ne-directory.ne.gov/contact/directory.xhtml
+# https://nebraskalegislature.gov/pdf/reports/fiscal/2026budget_final.pdf
+# Keys are the State Spending budget page's agency labels, not row positions.
+AGENCY_NUMBERS = {
+    "Abstracters, Board of Examiners": "66",
+    "Accountability and Disclosure Commission, Nebraska": "87",
+    "Administrative Services, Department of": "65",
+    "African American Comm.": "90",
+    "Agriculture, Department of": "18",
+    "Ag, State Board of": "52",
+    "Arts Council, Nebraska": "69",
+    "Asian American Commission": "97",
+    "Attorney General": "11",
+    "Auditor of Public Accounts": "10",
+    "Banking and Finance, Department of": "19",
+    "Barber Examiners, Board of": "45",
+    "Blind and Visually Impaired, Commission for": "81",
+    "Brand Committee, Nebraska": "39",
+    "Corn Board": "88",
+    "Correctional Services, Department of": "46",
+    "Crime Commission": "78",
+    "Dairy Industry Development Board, Nebraska": "61",
+    "Deaf/Hard of Hearing, Commission of the": "82",
+    "Dry Bean Board": "86",
+    "Economic Development, Department of": "72",
+    "Education": "13",
+    "Educational Lands and Funds, Board of": "32",
+    "Educational Telecommunications Commission, Nebraska": "47",
+    "Electrical Board": "30",
+    "Engineers and Architects, Board of": "58",
+    "Water, Energy Environment, Department of": "84",
+    "Equal Opportunity Commission": "67",
+    "Ethanol Board, Nebraska": "60",
+    "Fire Marshal, State": "21",
+    "Foster Care Review Board, State": "70",
+    "Game and Parks Commission": "33",
+    "Geologists, Board of": "59",
+    "Governor": "07",
+    "Grain Sorghum Board": "92",
+    "Health and Human Services System": "25",
+    "Historical Society, Nebraska State": "54",
+    "Indian Affiars, Commission on": "76",
+    "Industrial Relations, Commission of": "77",
+    "Insurance, Department of": "22",
+    "Investment Council, Nebraska": "75",
+    "Labor, Department of": "23",
+    "Land Surveyors, State Board of Examiners for": "62",
+    "Landscape Architects, State Board of": "73",
+    "Legislative Council": "03",
+    "Library Commission, Nebraska": "34",
+    "Lieutenant Governor": "08",
+    "Liquor Control Commission, Nebraska": "35",
+    "Latino-American, Commission on": "68",
+    "Military, Department of": "31",
+    "Motor Vehicle Industry Licensing Board, Nebraska": "40",
+    "Motor Vehicles, Department of": "24",
+    "Oil and Gas Conservation Commission, Nebraska": "57",
+    "Parole Board": "15",
+    "Postsecondary Education, Coordinating Commission for": "48",
+    "Power Review Board, Nebraska": "74",
+    "Public Accountancy, Nebraska State Board of": "63",
+    "Public Advocacy, Commission on": "94",
+    "Public Service Commission": "14",
+    "Pea and Lentil Comm.": "95",
+    "Racing & Gaming Commission": "36",
+    "Real Estate Appraiser Board": "53",
+    "Real Estate Commission, State": "41",
+    "Retirement Systems, Public Employees'": "85",
+    "Revenue, Department of": "16",
+    "Transportation, Department of": "27",
+    "Secretary of State": "09",
+    "State Colleges": "50",
+    "State Patrol, Nebraska": "64",
+    "State Treasurer": "12",
+    "Supreme Court": "05",
+    "Tax Equalization and Review Commission": "93",
+    "Tourism Commission": "91",
+    "Community Colleges": "83",
+    "University of Nebraska": "51",
+    "Veterans' Affairs, Department of": "28",
+    "Nebraska Wheat Board": "56",
+    "Workers' Compensation Court, Nebraska": "37",
+}
+
+def _agency_name_key(name: str) -> str:
+    return " ".join(name.split()).casefold()
+
+
+_AGENCY_NUMBER_BY_NAME = {_agency_name_key(name): number for name, number in AGENCY_NUMBERS.items()}
+# Known source spelling variants; never use fuzzy or positional matching.
+_AGENCY_NUMBER_BY_NAME[_agency_name_key("Indian Affairs, Commission on")] = "76"
+_AGENCY_NUMBER_BY_NAME[_agency_name_key("Water, Energy, and Environment, Department of")] = "84"
+
+
+def _official_agency_number(name: str) -> str:
+    number = _AGENCY_NUMBER_BY_NAME.get(_agency_name_key(name))
+    if number is None:
+        raise SourceError(f"Unrecognized budget agency {name!r}; verify its official agency number before updating")
+    return number
+
+
+def _assign_official_agency_numbers(agencies: list[dict]) -> list[dict]:
+    seen = set()
+    for agency in agencies:
+        number = _official_agency_number(agency["name"])
+        if number in seen:
+            raise SourceError(f"Duplicate official agency number {number}")
+        seen.add(number)
+        agency["id"] = number
+        agency["agency_number"] = number
+    return agencies
+
+
 def _parse_agency_budget_spans(source: str) -> list[dict]:
     """Parse the State Spending site's current div/span-based agency listing."""
     rows: dict[int, dict[str, str]] = {}
@@ -859,7 +974,7 @@ def _parse_agency_budget_spans(source: str) -> list[dict]:
         name = row.get("name", "").strip()
         if not name or name.lower().startswith("total"):
             continue
-        agency = {"id": str(index), "name": name}
+        agency = {"name": name}
         for key in ("general_fund", "cash_fund", "construction_fund", "federal_fund", "revolving_fund", "all_funds"):
             agency[key] = round(_number(row.get(key, "0")))
         agency["appropriation"] = agency["general_fund"]
@@ -885,7 +1000,7 @@ def parse_agency_budget_html(html: str) -> tuple[list[dict], str]:
             raise SourceError("Current Fiscal Year Budget page did not contain the expected agency listing")
         fy_match = re.search(r"(?:Fiscal Year|FY)\s*(20\d{2})\s*[-–/]\s*(20\d{2}|\d{2})", html, re.I)
         fy = f"FY{fy_match.group(1)}-{fy_match.group(2)[-2:]}" if fy_match else fiscal_year_label()
-        return agencies, fy
+        return _assign_official_agency_numbers(agencies), fy
     headers = [_normalized_header(value) for value in selected[0]]
 
     def column(needle: str) -> int | None:
@@ -893,7 +1008,7 @@ def parse_agency_budget_html(html: str) -> tuple[list[dict], str]:
 
     indices = {name: column(name) for name in ("agency", "general", "cash", "construction", "federal", "revolving", "total")}
     agencies = []
-    for index, cells in enumerate(selected[1:], start=1):
+    for cells in selected[1:]:
         agency_col = indices["agency"]
         if agency_col is None or agency_col >= len(cells):
             continue
@@ -906,7 +1021,6 @@ def parse_agency_budget_html(html: str) -> tuple[list[dict], str]:
             return round(_number(cells[col])) if col is not None and col < len(cells) else 0
 
         agency = {
-            "id": str(index),
             "name": name,
             "general_fund": amount("general"),
             "cash_fund": amount("cash"),
@@ -922,7 +1036,7 @@ def parse_agency_budget_html(html: str) -> tuple[list[dict], str]:
         raise SourceError(f"Current Fiscal Year Budget page yielded only {len(agencies)} agencies")
     fy_match = re.search(r"(?:Fiscal Year|FY)\s*(20\d{2})\s*[-–/]\s*(20\d{2}|\d{2})", html, re.I)
     fy = f"FY{fy_match.group(1)}-{fy_match.group(2)[-2:]}" if fy_match else fiscal_year_label()
-    return agencies, fy
+    return _assign_official_agency_numbers(agencies), fy
 
 
 # Assembly, fail-safe retention, and optional legacy Sheet upload

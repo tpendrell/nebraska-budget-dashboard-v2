@@ -470,7 +470,7 @@ function AgenciesTab({ agencies, population = NE_POP_FALLBACK }) {
     </div>
 
     <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-      <ExportBtn onClick={() => downloadCsv('ne_agency_appropriations.csv', ['Agency ID', 'Name', 'General', 'Cash', 'Construction', 'Federal', 'Revolving', 'Total'], sorted.map((a) => [a.id, a.name, a.general_fund, a.cash_fund, a.construction_fund, a.federal_fund, a.revolving_fund, a.all_funds]))} />
+      <ExportBtn onClick={() => downloadCsv('ne_agency_appropriations.csv', ['Agency Number', 'Name', 'General', 'Cash', 'Construction', 'Federal', 'Revolving', 'Total'], sorted.map((a) => [a.agency_number || '', a.name, a.general_fund, a.cash_fund, a.construction_fund, a.federal_fund, a.revolving_fund, a.all_funds]))} />
     </div>
 
     {sorted.map((a) => {
@@ -479,7 +479,7 @@ function AgenciesTab({ agencies, population = NE_POP_FALLBACK }) {
       const perCap = Math.round(gf / population);
       return <div key={a.id} style={panel}>
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 14, alignItems: 'flex-start', flexWrap: 'wrap' }}>
-          <div><div style={{ fontSize: 11, color: C.s500, textTransform: 'uppercase', letterSpacing: 1.2 }}>Agency {a.id}</div><div style={{ fontSize: 15, fontWeight: 800, color: C.navy, marginTop: 4 }}>{a.name}</div></div>
+          <div><div style={{ fontSize: 11, color: C.s500, textTransform: 'uppercase', letterSpacing: 1.2 }}>{a.agency_number ? `Agency ${a.agency_number}` : 'Agency number unavailable'}</div><div style={{ fontSize: 15, fontWeight: 800, color: C.navy, marginTop: 4 }}>{a.name}</div></div>
           <div style={{ textAlign: 'right' }}>
             <div style={{ fontSize: 22, fontWeight: 900 }}>{fmtC(total)}</div>
             <div style={{ fontSize: 11, color: C.s500 }}>all funds</div>

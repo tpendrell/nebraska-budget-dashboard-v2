@@ -1,3 +1,4 @@
+import json
 import tempfile
 import unittest
 from datetime import date
@@ -161,11 +162,13 @@ Total Net Receipts 430,750,750 373,255,035 (57,495,714) 430,750,750 373,255,035 
         self.assertEqual(august['monthlySeries'][1]['actual'], 650_000_000)
         self.assertIsNone(august['monthlySeries'][2]['actual'])
 
+    AGENCY_FIXTURE_NAMES = ["Transportation, Department of","Latino-American, Commission on","Governor","Education","Revenue, Department of","Health and Human Services System","Ag, State Board of","Supreme Court","University of Nebraska","Administrative Services, Department of","Water, Energy Environment, Department of","Secretary of State"]
+
     def test_agencies_include_all_fund_types(self):
         rows = ''.join(
-            f'<tr><td>Agency {i}</td><td>$1,000,000</td><td>$200,000</td><td>$10,000</td>'
+            f'<tr><td>{name}</td><td>$1,000,000</td><td>$200,000</td><td>$10,000</td>'
             f'<td>$500,000</td><td>$50,000</td><td>$1,760,000</td></tr>'
-            for i in range(12)
+            for name in self.AGENCY_FIXTURE_NAMES
         )
         html = f'''<h1>Fiscal Year 2026-2027</h1><table><tr><th>Agency</th><th>General</th>
         <th>Cash</th><th>Construction</th><th>Federal</th><th>Revolving</th><th>Total</th></tr>{rows}</table>'''
@@ -173,11 +176,14 @@ Total Net Receipts 430,750,750 373,255,035 (57,495,714) 430,750,750 373,255,035 
         self.assertEqual(fiscal_year, 'FY2026-27')
         self.assertEqual(agencies[0]['all_funds'], 1_760_000)
         self.assertEqual(agencies[0]['federal_fund'], 500_000)
+        self.assertEqual(agencies[0]['id'], '27')
+        self.assertEqual(agencies[0]['agency_number'], '27')
+        self.assertEqual(agencies[1]['agency_number'], '68')
 
     def test_agencies_parse_current_state_spending_span_layout(self):
         rows = ''.join(
             f'''<div class="rowWrap">
-            <span id="AgencyLabel_{i}">Agency {i}</span>
+            <span id="AgencyLabel_{i}">{name}</span>
             <span id="GeneralLabel_{i}">$1,000,000</span>
             <span id="CashLabel_{i}">$200,000</span>
             <span id="ConstructionLabel_{i}">$10,000</span>
@@ -185,7 +191,7 @@ Total Net Receipts 430,750,750 373,255,035 (57,495,714) 430,750,750 373,255,035 
             <span id="RevolvingLabel_{i}">$50,000</span>
             <span id="TotalLabel_{i}">$1,760,000</span>
             </div>'''
-            for i in range(1, 13)
+            for i, name in enumerate(reversed(self.AGENCY_FIXTURE_NAMES), start=50)
         )
         html = f'<h2>2026-2027 State Budget, fiscal year July 1, 2026</h2>{rows}'
         agencies, fiscal_year = scraper.parse_agency_budget_html(html)
@@ -193,6 +199,29 @@ Total Net Receipts 430,750,750 373,255,035 (57,495,714) 430,750,750 373,255,035 
         self.assertEqual(len(agencies), 12)
         self.assertEqual(agencies[0]['all_funds'], 1_760_000)
         self.assertEqual(agencies[0]['federal_fund'], 500_000)
+
+        by_name = {agency['name']: agency for agency in agencies}
+        self.assertEqual(by_name['Transportation, Department of']['agency_number'], '27')
+        self.assertEqual(by_name['Latino-American, Commission on']['agency_number'], '68')
+        self.assertEqual(by_name['Governor']['agency_number'], '07')
+
+    def test_unknown_and_duplicate_agency_numbers_fail_closed(self):
+        with self.assertRaises(scraper.SourceError):
+            scraper._assign_official_agency_numbers([{'name': 'Unrecognized agency'}])
+        with self.assertRaises(scraper.SourceError):
+            scraper._assign_official_agency_numbers([{'name': 'Governor'}, {'name': 'Governor'}])
+
+    def test_published_agencies_have_verified_numbers(self):
+        path = Path(__file__).resolve().parents[1] / 'public' / 'dashboard_data.json'
+        agencies = json.loads(path.read_text(encoding='utf-8'))['agencies']
+        self.assertGreaterEqual(len(agencies), 70)
+        self.assertEqual(len({a['agency_number'] for a in agencies}), len(agencies))
+        for agency in agencies:
+            self.assertEqual(agency['id'], agency['agency_number'])
+            self.assertEqual(agency['agency_number'], scraper._official_agency_number(agency['name']))
+        by_name = {a['name']: a for a in agencies}
+        self.assertEqual(by_name['Transportation, Department of']['agency_number'], '27')
+        self.assertEqual(by_name['Latino-American, Commission on']['agency_number'], '68')
 
 
 if __name__ == '__main__':

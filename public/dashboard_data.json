@@ -25,7 +25,9 @@
     "agencies": {
       "name": "Nebraska State Spending Current Fiscal Year Budget",
       "url": "https://statespending.nebraska.gov/CurrentFiscalYearBudget",
-      "period": "FY2026-27"
+      "period": "FY2026-27",
+      "agencyNumberSource": "https://ne-directory.ne.gov/contact/directory.xhtml",
+      "agencyNumberSupplement": "https://nebraskalegislature.gov/pdf/reports/fiscal/2026budget_final.pdf"
     },
     "fundDirectory": {
       "name": "Legislative Fiscal Office Fund Directory",
@@ -61322,7 +61324,8 @@
   ],
   "agencies": [
     {
-      "id": "1",
+      "id": "66",
+      "agency_number": "66",
       "name": "Abstracters, Board of Examiners",
       "general_fund": 0,
       "cash_fund": 56266,
@@ -61333,7 +61336,8 @@
       "appropriation": 0
     },
     {
-      "id": "2",
+      "id": "87",
+      "agency_number": "87",
       "name": "Accountability and Disclosure Commission, Nebraska",
       "general_fund": 644602,
       "cash_fund": 602742,
@@ -61344,7 +61348,8 @@
       "appropriation": 644602
     },
     {
-      "id": "3",
+      "id": "65",
+      "agency_number": "65",
       "name": "Administrative Services, Department of",
       "general_fund": 9802472,
       "cash_fund": 26955703,
@@ -61355,7 +61360,8 @@
       "appropriation": 9802472
     },
     {
-      "id": "4",
+      "id": "90",
+      "agency_number": "90",
       "name": "African American Comm.",
       "general_fund": 307558,
       "cash_fund": 25000,
@@ -61366,7 +61372,8 @@
       "appropriation": 307558
     },
     {
-      "id": "5",
+      "id": "18",
+      "agency_number": "18",
       "name": "Agriculture, Department of",
       "general_fund": 5412255,
       "cash_fund": 11434871,
@@ -61377,7 +61384,8 @@
       "appropriation": 5412255
     },
     {
-      "id": "6",
+      "id": "52",
+      "agency_number": "52",
       "name": "Ag, State Board of",
       "general_fund": 0,
       "cash_fund": 5000000,
@@ -61388,7 +61396,8 @@
       "appropriation": 0
     },
     {
-      "id": "7",
+      "id": "69",
+      "agency_number": "69",
       "name": "Arts Council, Nebraska",
       "general_fund": 2699586,
       "cash_fund": 1834763,
@@ -61399,7 +61408,8 @@
       "appropriation": 2699586
     },
     {
-      "id": "8",
+      "id": "97",
+      "agency_number": "97",
       "name": "Asian American Commission",
       "general_fund": 297917,
       "cash_fund": 0,
@@ -61410,7 +61420,8 @@
       "appropriation": 297917
     },
     {
-      "id": "9",
+      "id": "11",
+      "agency_number": "11",
       "name": "Attorney General",
       "general_fund": 8841772,
       "cash_fund": 8522033,
@@ -61422,6 +61433,7 @@
     },
     {
       "id": "10",
+      "agency_number": "10",
       "name": "Auditor of Public Accounts",
       "general_fund": 4916768,
       "cash_fund": 2940900,
@@ -61432,7 +61444,8 @@
       "appropriation": 4916768
     },
     {
-      "id": "11",
+      "id": "19",
+      "agency_number": "19",
       "name": "Banking and Finance, Department of",
       "general_fund": 0,
       "cash_fund": 10129519,
@@ -61443,7 +61456,8 @@
       "appropriation": 0
     },
     {
-      "id": "12",
+      "id": "45",
+      "agency_number": "45",
       "name": "Barber Examiners, Board of",
       "general_fund": 0,
       "cash_fund": 219773,
@@ -61454,7 +61468,8 @@
       "appropriation": 0
     },
     {
-      "id": "13",
+      "id": "81",
+      "agency_number": "81",
       "name": "Blind and Visually Impaired, Commission for",
       "general_fund": 3429388,
       "cash_fund": 148746,
@@ -61465,7 +61480,8 @@
       "appropriation": 3429388
     },
     {
-      "id": "14",
+      "id": "39",
+      "agency_number": "39",
       "name": "Brand Committee, Nebraska",
       "general_fund": 0,
       "cash_fund": 6802519,
@@ -61476,7 +61492,8 @@
       "appropriation": 0
     },
     {
-      "id": "15",
+      "id": "88",
+      "agency_number": "88",
       "name": "Corn Board",
       "general_fund": 0,
       "cash_fund": 19849028,
@@ -61487,7 +61504,8 @@
       "appropriation": 0
     },
     {
-      "id": "16",
+      "id": "46",
+      "agency_number": "46",
       "name": "Correctional Services, Department of",
       "general_fund": 366994058,
       "cash_fund": 7386125,
@@ -61498,7 +61516,8 @@
       "appropriation": 366994058
     },
     {
-      "id": "17",
+      "id": "78",
+      "agency_number": "78",
       "name": "Crime Commission",
       "general_fund": 17241525,
       "cash_fund": 2383497,
@@ -61509,7 +61528,8 @@
       "appropriation": 17241525
     },
     {
-      "id": "18",
+      "id": "61",
+      "agency_number": "61",
       "name": "Dairy Industry Development Board, Nebraska",
       "general_fund": 0,
       "cash_fund": 1640000,
@@ -61520,7 +61540,8 @@
       "appropriation": 0
     },
     {
-      "id": "19",
+      "id": "82",
+      "agency_number": "82",
       "name": "Deaf/Hard of Hearing, Commission of the",
       "general_fund": 1312784,
       "cash_fund": 36600,
@@ -61531,7 +61552,8 @@
       "appropriation": 1312784
     },
     {
-      "id": "20",
+      "id": "86",
+      "agency_number": "86",
       "name": "Dry Bean Board",
       "general_fund": 0,
       "cash_fund": 679831,
@@ -61542,7 +61564,8 @@
       "appropriation": 0
     },
     {
-      "id": "21",
+      "id": "72",
+      "agency_number": "72",
       "name": "Economic Development, Department of",
       "general_fund": 10490479,
       "cash_fund": 139351252,
@@ -61553,7 +61576,8 @@
       "appropriation": 10490479
     },
     {
-      "id": "22",
+      "id": "13",
+      "agency_number": "13",
       "name": "Education",
       "general_fund": 1302554262,
       "cash_fund": 441647170,
@@ -61564,7 +61588,8 @@
       "appropriation": 1302554262
     },
     {
-      "id": "23",
+      "id": "32",
+      "agency_number": "32",
       "name": "Educational Lands and Funds, Board of",
       "general_fund": 506252,
       "cash_fund": 21330498,
@@ -61575,7 +61600,8 @@
       "appropriation": 506252
     },
     {
-      "id": "24",
+      "id": "47",
+      "agency_number": "47",
       "name": "Educational Telecommunications Commission, Nebraska",
       "general_fund": 11783983,
       "cash_fund": 340097,
@@ -61586,7 +61612,8 @@
       "appropriation": 11783983
     },
     {
-      "id": "25",
+      "id": "30",
+      "agency_number": "30",
       "name": "Electrical Board",
       "general_fund": 0,
       "cash_fund": 2425319,
@@ -61597,7 +61624,8 @@
       "appropriation": 0
     },
     {
-      "id": "26",
+      "id": "58",
+      "agency_number": "58",
       "name": "Engineers and Architects, Board of",
       "general_fund": 0,
       "cash_fund": 1025208,
@@ -61608,7 +61636,8 @@
       "appropriation": 0
     },
     {
-      "id": "27",
+      "id": "84",
+      "agency_number": "84",
       "name": "Water, Energy Environment, Department of",
       "general_fund": 14780914,
       "cash_fund": 120578981,
@@ -61619,7 +61648,8 @@
       "appropriation": 14780914
     },
     {
-      "id": "28",
+      "id": "67",
+      "agency_number": "67",
       "name": "Equal Opportunity Commission",
       "general_fund": 1547076,
       "cash_fund": 0,
@@ -61630,7 +61660,8 @@
       "appropriation": 1547076
     },
     {
-      "id": "29",
+      "id": "60",
+      "agency_number": "60",
       "name": "Ethanol Board, Nebraska",
       "general_fund": 0,
       "cash_fund": 891276,
@@ -61641,7 +61672,8 @@
       "appropriation": 0
     },
     {
-      "id": "30",
+      "id": "21",
+      "agency_number": "21",
       "name": "Fire Marshal, State",
       "general_fund": 4260507,
       "cash_fund": 7270661,
@@ -61652,7 +61684,8 @@
       "appropriation": 4260507
     },
     {
-      "id": "31",
+      "id": "70",
+      "agency_number": "70",
       "name": "Foster Care Review Board, State",
       "general_fund": 3321679,
       "cash_fund": 232007,
@@ -61663,7 +61696,8 @@
       "appropriation": 3321679
     },
     {
-      "id": "32",
+      "id": "33",
+      "agency_number": "33",
       "name": "Game and Parks Commission",
       "general_fund": 8385147,
       "cash_fund": 135982190,
@@ -61674,7 +61708,8 @@
       "appropriation": 8385147
     },
     {
-      "id": "33",
+      "id": "59",
+      "agency_number": "59",
       "name": "Geologists, Board of",
       "general_fund": 0,
       "cash_fund": 35892,
@@ -61685,7 +61720,8 @@
       "appropriation": 0
     },
     {
-      "id": "34",
+      "id": "07",
+      "agency_number": "07",
       "name": "Governor",
       "general_fund": 2211929,
       "cash_fund": 0,
@@ -61696,7 +61732,8 @@
       "appropriation": 2211929
     },
     {
-      "id": "35",
+      "id": "92",
+      "agency_number": "92",
       "name": "Grain Sorghum Board",
       "general_fund": 0,
       "cash_fund": 329360,
@@ -61707,7 +61744,8 @@
       "appropriation": 0
     },
     {
-      "id": "36",
+      "id": "25",
+      "agency_number": "25",
       "name": "Health and Human Services System",
       "general_fund": 1947947169,
       "cash_fund": 1104510366,
@@ -61718,7 +61756,8 @@
       "appropriation": 1947947169
     },
     {
-      "id": "38",
+      "id": "54",
+      "agency_number": "54",
       "name": "Historical Society, Nebraska State",
       "general_fund": 4740434,
       "cash_fund": 3936427,
@@ -61729,7 +61768,8 @@
       "appropriation": 4740434
     },
     {
-      "id": "39",
+      "id": "76",
+      "agency_number": "76",
       "name": "Indian Affiars, Commission on",
       "general_fund": 323801,
       "cash_fund": 60000,
@@ -61740,7 +61780,8 @@
       "appropriation": 323801
     },
     {
-      "id": "40",
+      "id": "77",
+      "agency_number": "77",
       "name": "Industrial Relations, Commission of",
       "general_fund": 348148,
       "cash_fund": 0,
@@ -61751,7 +61792,8 @@
       "appropriation": 348148
     },
     {
-      "id": "41",
+      "id": "22",
+      "agency_number": "22",
       "name": "Insurance, Department of",
       "general_fund": 0,
       "cash_fund": 13765486,
@@ -61762,7 +61804,8 @@
       "appropriation": 0
     },
     {
-      "id": "42",
+      "id": "75",
+      "agency_number": "75",
       "name": "Investment Council, Nebraska",
       "general_fund": 0,
       "cash_fund": 3980063,
@@ -61773,7 +61816,8 @@
       "appropriation": 0
     },
     {
-      "id": "43",
+      "id": "23",
+      "agency_number": "23",
       "name": "Labor, Department of",
       "general_fund": 0,
       "cash_fund": 21586686,
@@ -61784,7 +61828,8 @@
       "appropriation": 0
     },
     {
-      "id": "44",
+      "id": "62",
+      "agency_number": "62",
       "name": "Land Surveyors, State Board of Examiners for",
       "general_fund": 0,
       "cash_fund": 30874,
@@ -61795,7 +61840,8 @@
       "appropriation": 0
     },
     {
-      "id": "45",
+      "id": "73",
+      "agency_number": "73",
       "name": "Landscape Architects, State Board of",
       "general_fund": 0,
       "cash_fund": 36347,
@@ -61806,7 +61852,8 @@
       "appropriation": 0
     },
     {
-      "id": "46",
+      "id": "03",
+      "agency_number": "03",
       "name": "Legislative Council",
       "general_fund": 31700965,
       "cash_fund": 395000,
@@ -61817,7 +61864,8 @@
       "appropriation": 31700965
     },
     {
-      "id": "47",
+      "id": "34",
+      "agency_number": "34",
       "name": "Library Commission, Nebraska",
       "general_fund": 4808189,
       "cash_fund": 45484,
@@ -61828,7 +61876,8 @@
       "appropriation": 4808189
     },
     {
-      "id": "48",
+      "id": "08",
+      "agency_number": "08",
       "name": "Lieutenant Governor",
       "general_fund": 160748,
       "cash_fund": 0,
@@ -61839,7 +61888,8 @@
       "appropriation": 160748
     },
     {
-      "id": "49",
+      "id": "35",
+      "agency_number": "35",
       "name": "Liquor Control Commission, Nebraska",
       "general_fund": 2714207,
       "cash_fund": 400000,
@@ -61850,7 +61900,8 @@
       "appropriation": 2714207
     },
     {
-      "id": "50",
+      "id": "68",
+      "agency_number": "68",
       "name": "Latino-American, Commission on",
       "general_fund": 309869,
       "cash_fund": 5000,
@@ -61861,7 +61912,8 @@
       "appropriation": 309869
     },
     {
-      "id": "51",
+      "id": "31",
+      "agency_number": "31",
       "name": "Military, Department of",
       "general_fund": 11070098,
       "cash_fund": 1387071,
@@ -61872,7 +61924,8 @@
       "appropriation": 11070098
     },
     {
-      "id": "52",
+      "id": "40",
+      "agency_number": "40",
       "name": "Motor Vehicle Industry Licensing Board, Nebraska",
       "general_fund": 0,
       "cash_fund": 1151294,
@@ -61883,7 +61936,8 @@
       "appropriation": 0
     },
     {
-      "id": "53",
+      "id": "24",
+      "agency_number": "24",
       "name": "Motor Vehicles, Department of",
       "general_fund": 0,
       "cash_fund": 48148838,
@@ -61894,7 +61948,8 @@
       "appropriation": 0
     },
     {
-      "id": "55",
+      "id": "57",
+      "agency_number": "57",
       "name": "Oil and Gas Conservation Commission, Nebraska",
       "general_fund": 0,
       "cash_fund": 1471352,
@@ -61905,7 +61960,8 @@
       "appropriation": 0
     },
     {
-      "id": "56",
+      "id": "15",
+      "agency_number": "15",
       "name": "Parole Board",
       "general_fund": 1705797,
       "cash_fund": 0,
@@ -61916,7 +61972,8 @@
       "appropriation": 1705797
     },
     {
-      "id": "57",
+      "id": "48",
+      "agency_number": "48",
       "name": "Postsecondary Education, Coordinating Commission for",
       "general_fund": 18132498,
       "cash_fund": 22839642,
@@ -61927,7 +61984,8 @@
       "appropriation": 18132498
     },
     {
-      "id": "58",
+      "id": "74",
+      "agency_number": "74",
       "name": "Power Review Board, Nebraska",
       "general_fund": 0,
       "cash_fund": 813266,
@@ -61938,7 +61996,8 @@
       "appropriation": 0
     },
     {
-      "id": "59",
+      "id": "63",
+      "agency_number": "63",
       "name": "Public Accountancy, Nebraska State Board of",
       "general_fund": 0,
       "cash_fund": 507807,
@@ -61949,7 +62008,8 @@
       "appropriation": 0
     },
     {
-      "id": "60",
+      "id": "94",
+      "agency_number": "94",
       "name": "Public Advocacy, Commission on",
       "general_fund": 0,
       "cash_fund": 5887377,
@@ -61960,7 +62020,8 @@
       "appropriation": 0
     },
     {
-      "id": "61",
+      "id": "14",
+      "agency_number": "14",
       "name": "Public Service Commission",
       "general_fund": 2527550,
       "cash_fund": 113674149,
@@ -61971,7 +62032,8 @@
       "appropriation": 2527550
     },
     {
-      "id": "62",
+      "id": "95",
+      "agency_number": "95",
       "name": "Pea and Lentil Comm.",
       "general_fund": 0,
       "cash_fund": 338720,
@@ -61982,7 +62044,8 @@
       "appropriation": 0
     },
     {
-      "id": "63",
+      "id": "36",
+      "agency_number": "36",
       "name": "Racing & Gaming Commission",
       "general_fund": 0,
       "cash_fund": 30344699,
@@ -61993,7 +62056,8 @@
       "appropriation": 0
     },
     {
-      "id": "64",
+      "id": "53",
+      "agency_number": "53",
       "name": "Real Estate Appraiser Board",
       "general_fund": 0,
       "cash_fund": 506518,
@@ -62004,7 +62068,8 @@
       "appropriation": 0
     },
     {
-      "id": "65",
+      "id": "41",
+      "agency_number": "41",
       "name": "Real Estate Commission, State",
       "general_fund": 0,
       "cash_fund": 1770297,
@@ -62015,7 +62080,8 @@
       "appropriation": 0
     },
     {
-      "id": "66",
+      "id": "85",
+      "agency_number": "85",
       "name": "Retirement Systems, Public Employees'",
       "general_fund": 20998604,
       "cash_fund": 9056139,
@@ -62026,7 +62092,8 @@
       "appropriation": 20998604
     },
     {
-      "id": "67",
+      "id": "16",
+      "agency_number": "16",
       "name": "Revenue, Department of",
       "general_fund": 178447581,
       "cash_fund": 1363274810,
@@ -62037,7 +62104,8 @@
       "appropriation": 178447581
     },
     {
-      "id": "68",
+      "id": "27",
+      "agency_number": "27",
       "name": "Transportation, Department of",
       "general_fund": 0,
       "cash_fund": 1370870306,
@@ -62048,7 +62116,8 @@
       "appropriation": 0
     },
     {
-      "id": "69",
+      "id": "09",
+      "agency_number": "09",
       "name": "Secretary of State",
       "general_fund": 3280183,
       "cash_fund": 9385898,
@@ -62059,7 +62128,8 @@
       "appropriation": 3280183
     },
     {
-      "id": "70",
+      "id": "50",
+      "agency_number": "50",
       "name": "State Colleges",
       "general_fund": 80492164,
       "cash_fund": 47358529,
@@ -62070,7 +62140,8 @@
       "appropriation": 80492164
     },
     {
-      "id": "71",
+      "id": "64",
+      "agency_number": "64",
       "name": "State Patrol, Nebraska",
       "general_fund": 88804399,
       "cash_fund": 31979552,
@@ -62081,7 +62152,8 @@
       "appropriation": 88804399
     },
     {
-      "id": "72",
+      "id": "12",
+      "agency_number": "12",
       "name": "State Treasurer",
       "general_fund": 1169002,
       "cash_fund": 49661151,
@@ -62092,7 +62164,8 @@
       "appropriation": 1169002
     },
     {
-      "id": "73",
+      "id": "05",
+      "agency_number": "05",
       "name": "Supreme Court",
       "general_fund": 238690533,
       "cash_fund": 24308662,
@@ -62103,7 +62176,8 @@
       "appropriation": 238690533
     },
     {
-      "id": "74",
+      "id": "93",
+      "agency_number": "93",
       "name": "Tax Equalization and Review Commission",
       "general_fund": 1504435,
       "cash_fund": 86789,
@@ -62114,7 +62188,8 @@
       "appropriation": 1504435
     },
     {
-      "id": "75",
+      "id": "91",
+      "agency_number": "91",
       "name": "Tourism Commission",
       "general_fund": 0,
       "cash_fund": 10195565,
@@ -62125,7 +62200,8 @@
       "appropriation": 0
     },
     {
-      "id": "76",
+      "id": "83",
+      "agency_number": "83",
       "name": "Community Colleges",
       "general_fund": 114116711,
       "cash_fund": 285018800,
@@ -62136,7 +62212,8 @@
       "appropriation": 114116711
     },
     {
-      "id": "77",
+      "id": "51",
+      "agency_number": "51",
       "name": "University of Nebraska",
       "general_fund": 726017403,
       "cash_fund": 506650106,
@@ -62147,7 +62224,8 @@
       "appropriation": 726017403
     },
     {
-      "id": "78",
+      "id": "28",
+      "agency_number": "28",
       "name": "Veterans' Affairs, Department of",
       "general_fund": 52869198,
       "cash_fund": 22721810,
@@ -62158,7 +62236,8 @@
       "appropriation": 52869198
     },
     {
-      "id": "79",
+      "id": "56",
+      "agency_number": "56",
       "name": "Nebraska Wheat Board",
       "general_fund": 0,
       "cash_fund": 1709812,
@@ -62169,7 +62248,8 @@
       "appropriation": 0
     },
     {
-      "id": "80",
+      "id": "37",
+      "agency_number": "37",
       "name": "Workers' Compensation Court, Nebraska",
       "general_fund": 0,
       "cash_fund": 7212144,
