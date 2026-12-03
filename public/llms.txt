@@ -1,0 +1,33 @@
+# Tim Pendrell
+
+> Personal site of Tim Pendrell, Program Administrator at the Montana Photonics & Quantum Alliance (MPQA) in Bozeman, Montana. The site hosts the Nebraska Public Budget Dashboard, an interactive dashboard of Nebraska's state budget built from official publications.
+
+Tim works on economic development, federal grant compliance (2 CFR Part 200), capital stack financing and workforce development, with a focus on building partnerships across government, nonprofits and industry.
+
+## The Nebraska Public Budget Dashboard
+
+- Revenue: monthly General Fund net receipts from the Nebraska Department of Revenue, tracked against the official July-through-June forecast.
+- Fund Review: the largest balances outside the General Fund, from DAS State Accounting's Operating Investment Pool reports, with each fund's agency, statutory authority and stated purpose.
+- Budget status: the Legislature's General Fund Financial Status and biennial budget report, current-year agency appropriations by fund type, and per-capita figures based on U.S. Census Bureau population estimates.
+- Sources are checked weekly; each section shows its source and reporting period, and a failed update keeps the last good data with a visible warning.
+
+## Background (most recent first)
+
+- Program Administrator, Montana Photonics & Quantum Alliance, Bozeman, MT: partnered with the Montana Department of Labor & Industry to secure U.S. Department of Labor funding for the Montana Skills Fund.
+- Policy aide and committee clerk, Nebraska Legislature (six years): designed the legislation enacted through LB92, a dollar-for-dollar state match for federal CHIPS Act dollars invested in companies locating in Nebraska; separately secured a $20 million state appropriation for semiconductor technician education at Metropolitan Community College and microcredentials at the University of Nebraska at Omaha; drafted the Shovel-Ready Capital Recovery and Investment Act (LB566); coordinated and wrote Nebraska's federal Tech Hubs application.
+- Grant administrator, Nebraska Department of Correctional Services: managed the department's U.S. Department of Education grants, including Perkins and WIOA Title II adult education, and its reentry workforce program.
+- Owner-operator, Sandy's and Dinty Moore's Lunch Room (restaurants).
+- Executive Director, Nebraska City Tourism & Commerce.
+- Development Director, Coney Island USA, Brooklyn, NY: raised more than $1 million to acquire a neighboring property.
+
+## Education
+
+- Master of Urban Planning, NYU Wagner (economic development and housing policy).
+
+## Pages
+
+- [Nebraska Public Budget Dashboard](https://timpendrell.com/): interactive dashboard of Nebraska's state budget.
+
+## Elsewhere
+
+- [Montana Photonics & Quantum Alliance](https://mpqa.org/)
