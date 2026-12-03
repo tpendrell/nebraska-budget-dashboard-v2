@@ -454,6 +454,10 @@ function AgenciesTab({ agencies, agencyCash, budgetPeriod, population = NE_POP_F
   const sorted = [...agencies].sort((a, b) => (b.all_funds || 0) - (a.all_funds || 0));
   const totalGF = sorted.reduce((s, a) => s + (a.appropriation || 0), 0);
   const topAgency = sorted[0];
+  const budgetCodes = new Set(sorted.map(a => a.agency_number));
+  const unmatchedOip = Object.entries(agencyCash?.byAgency || {}).filter(([code]) => !budgetCodes.has(code)).sort((a, b) => b[1].balance - a[1].balance);
+  const unmatchedNames = { '29': 'Department of Natural Resources (legacy OIP code)' };
+  const cashFmt = v => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(v);
 
   return <div style={{ display: 'grid', gap: 12 }}>
     <Narrative>
@@ -471,10 +475,11 @@ function AgenciesTab({ agencies, agencyCash, budgetPeriod, population = NE_POP_F
     <div style={{ ...panel, fontSize: 12, color: C.s700, lineHeight: 1.6 }}>
       Appropriations are annual spending authority ({budgetPeriod || 'fiscal year'}). OIP cash is the reported monthly average daily invested balance ({agencyCash?.period || 'not available'}), grouped by the official Agency column. Cash may be restricted or committed. Unmatched agency codes are not assumed to have zero cash.
       {agencyCash && !agencyCash.complete && <> Only directly verified cash figures are displayed until the full agency-coded OIP refresh completes.</>}
+      {' '}A reported balance includes only numeric OIP amounts; source exception rows are not evidence of zero cash. Statewide and fiduciary funds may be recorded under an administering agency.
     </div>
 
     <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-      <ExportBtn onClick={() => downloadCsv('ne_agency_appropriations.csv', ['Agency Number', 'Name', 'General Fund Appropriation', 'Cash Fund Appropriation', 'Construction Appropriation', 'Federal Appropriation', 'Revolving Appropriation', 'Total Annual Appropriations', 'Appropriation Fiscal Year', 'OIP Average Daily Cash Balance', 'OIP Report Month'], sorted.map((a) => [a.agency_number || '', a.name, a.general_fund, a.cash_fund, a.construction_fund, a.federal_fund, a.revolving_fund, a.all_funds, budgetPeriod || '', agencyCash?.byAgency?.[a.agency_number]?.balance ?? '', agencyCash?.period || '']))} />
+      <ExportBtn onClick={() => downloadCsv('ne_agency_appropriations.csv', ['Agency Number', 'Name', 'General Fund Appropriation', 'Cash Fund Appropriation', 'Construction Appropriation', 'Federal Appropriation', 'Revolving Appropriation', 'Total Annual Appropriations', 'Appropriation Fiscal Year', 'OIP Average Daily Cash Balance', 'OIP Report Month'], sorted.map((a) => [a.agency_number || '', a.name, a.general_fund, a.cash_fund, a.construction_fund, a.federal_fund, a.revolving_fund, a.all_funds, budgetPeriod || '', agencyCash?.byAgency?.[a.agency_number]?.balance ?? '', agencyCash?.period || '']).concat(unmatchedOip.map(([code, entry]) => [code, unmatchedNames[code] || 'OIP-only agency code', '', '', '', '', '', '', '', entry.balance, agencyCash?.period || ''])))} />
     </div>
 
     {sorted.map((a) => {
@@ -500,6 +505,14 @@ function AgenciesTab({ agencies, agencyCash, budgetPeriod, population = NE_POP_F
         </div>
       </div>;
     })}
+    {unmatchedOip.length > 0 && <div style={{ ...panel, borderLeft: `4px solid ${C.blue}` }}>
+      <div style={{ fontSize: 15, fontWeight: 800, color: C.navy }}>Additional OIP agency codes</div>
+      <p style={{ fontSize: 12, lineHeight: 1.6 }}>These codes have OIP records but no matching nonzero appropriation in the current budget list. They are shown separately, not omitted or reassigned. Code 29 is the former Department of Natural Resources, merged into agency 84 under <a href="https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=59431" target="_blank" rel="noreferrer">LB317</a>; the OIP still reports its cash separately.</p>
+      {unmatchedOip.map(([code, entry]) => <div key={code} style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8, padding: '10px 0', borderTop: `1px solid ${C.s100}` }}>
+        <div><strong>Agency {code}</strong><div style={{ fontSize: 12 }}>{unmatchedNames[code] || 'OIP-only agency code'}</div></div>
+        <div style={{ textAlign: 'right' }}><strong>OIP cash: {cashFmt(entry.balance)}</strong><div style={{ fontSize: 11 }}>Appropriations: not matched · {agencyCash?.period}</div></div>
+      </div>)}
+    </div>}
   </div>;
 }
 
